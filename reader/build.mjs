@@ -7,6 +7,9 @@ if(chapters.length!==names.length) throw Error('Check chapter titles')
 const num=i=>String(i+1).padStart(2,'0')
 let nav='',article=''
 mkdirSync('dist/images',{recursive:true})
+for(const icon of ['icon.svg','icon-32.png','touch-icon.png']){
+ copyFileSync('reader/'+icon,'dist/'+icon)
+}
 function picture(file){
  if(!/^\.\/图片\/image\d{2}\.jpeg$/.test(file) && file!=='reader/qa.jpg') throw Error('Unexpected asset '+file)
  const url='images/'+file.split('/').pop()

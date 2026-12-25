@@ -1,5 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+<link rel="apple-touch-icon" href="./touch-icon.png">
 <title>孟子涵 · 相关材料汇编</title>
 <style>
 :root{--paper:#faf9f5;--ink:#101010;--dim:#494742;--rule:#dedbd3;--accent:#a33d29;--size:18px;color-scheme:light}
@@ -12,7 +15,7 @@ header{height:66px;border-bottom:1px solid var(--rule);position:sticky;top:0;bac
 header>div,main{width:min(1110px,92%);margin:auto;display:flex}
 header>div{height:100%;align-items:center;gap:5px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;letter-spacing:2px;font-size:16px;font-weight:600}
-svg{width:26px;fill:none;stroke:var(--accent);stroke-width:1.6}
+.brand img{width:26px;height:26px}
 #progress{position:absolute;bottom:-1px;left:0;height:2px;background:var(--accent)}
 main{gap:clamp(45px,7vw,110px);align-items:flex-start}
 aside{position:sticky;top:66px;width:246px;flex:none;max-height:calc(100dvh - 66px);overflow:auto;padding:32px 0}
@@ -55,7 +58,7 @@ aside.open{display:block}header{height:60px}article{margin:auto;padding-top:30px
 }
 </style></head>
 <body id="top"><header><div>
-<a class="brand" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 7Q9 3 2 5v17q7-2 12 2 5-4 12-2V5Q19 3 14 7v17M20 4v10l2-2 2 2V4" /></svg>孟子涵文集</a>
+<a class="brand" href="#top"><img src="./icon.svg" width="26" height="26" alt="">孟子涵文集</a>
 <button id="menu" aria-expanded="false">大纲</button><button id="less" aria-label="缩小字号">A−</button><button id="more" aria-label="放大字号">A＋</button><button id="theme">夜间</button>
 </div><i id="progress"></i></header>
 <main><aside><b>阅读大纲</b><nav><!--nav--></nav></aside>

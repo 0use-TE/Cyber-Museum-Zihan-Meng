@@ -20,7 +20,7 @@ for(const [i,ch] of chapters.entries()){
  article+='<section id="'+id+'"><div class="label">第 '+num(i)+' 章</div><h2>'+title+'</h2>'
  if(id==='photos'){
  const parts=rest.join('\n').split(/^### /m).slice(1)
- article+='<p class="note">共 74 张编号附件，另有 1 张截图在问答中。点击图片可放大，深色遮挡处为隐私信息。</p><div class="grid">'
+ article+='<div class="grid">'
  const groups={1:'信访与寄件',5:'救助与家庭证明',8:'就医与资助',15:'转学申请',27:'简历与获奖证书',54:'论文与研究成果',70:'报道及其他证明'}
  for(const [k,item] of parts.entries()){
  if(groups[k+1]){
@@ -46,6 +46,6 @@ for(const [i,ch] of chapters.entries()){
  }
  article+='</section>'
 }
-const page=read('reader/page.html','utf8').replace('<!--note-->','公开阅读版 · 以下为作者自述，已遮挡部分个人信息。').replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
+const page=read('reader/page.html','utf8').replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
 
 write('dist/index.html',page)

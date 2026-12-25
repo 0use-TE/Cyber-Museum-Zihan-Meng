@@ -49,6 +49,10 @@ for(const [i,ch] of chapters.entries()){
  }
  article+='</section>'
 }
-const page=read('reader/page.html','utf8').replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
+const page=read('reader/page.html','utf8')
+ .replace('/*viewer*/',()=>read('reader/viewer.css','utf8'))
+ .replace('<!--viewer-->',()=>read('reader/viewer.html','utf8'))
+ .replace('/*viewerJS*/',()=>read('reader/viewer.js','utf8'))
+ .replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
 
 write('dist/index.html',page)

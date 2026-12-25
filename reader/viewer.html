@@ -1,0 +1,18 @@
+<dialog id="viewer" aria-label="图片查看器">
+<div class="vbar">
+<div class="vtitle" aria-live="polite"><span id="vcount"></span><span id="vname"></span></div>
+<div class="vtools">
+<button id="minus" title="缩小 (−)" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="scale" title="查看原始大小 (1)">100%</button>
+<button id="plus" title="放大 (+)" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="wide" title="适应宽度 (W)" aria-label="适应宽度"><svg viewBox="0 0 24 24"><path d="M2 4v16M22 4v16M5 12h14M8 9l-3 3 3 3M16 9l3 3-3 3"/></svg></button>
+<button id="fit" title="完整显示 (0)" aria-label="完整显示"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/></svg></button>
+<button id="close" title="关闭 (Esc)" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+</div></div>
+<div id="stage">
+<img id="sheet" alt="" draggable="false">
+<button class="step" id="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="step" id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="vfoot"><div id="film" aria-label="图片缩略图"></div></div>
+</dialog>

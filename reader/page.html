@@ -43,11 +43,7 @@ hr{border:0;border-top:1px solid var(--rule)}
 .photo span{margin-top:9px}
 article img{width:100%;display:block;cursor:zoom-in;border:1px solid var(--rule)}
 .photo img{background:white;object-fit:contain;aspect-ratio:4/5}
-dialog{background:var(--paper);color:var(--ink);border:none;padding:0;max-width:98vw;max-height:96dvh}
-dialog::backdrop{background:#10100fce}
-dialog span{min-width:0;overflow-wrap:anywhere}dialog button{flex:none}dialog div{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);padding:4px 9px;font-size:13px;gap:6px}
-dialog img{display:block;max-width:95vw;max-height:83dvh;margin:auto;cursor:zoom-in}
-dialog img.zoom{max-width:none;max-height:none;width:max(130vw,1000px);cursor:zoom-out}
+/*viewer*/
 summary{cursor:pointer;margin:20px 0}
 #menu{display:none}
 @media(max-width:880px){
@@ -56,15 +52,54 @@ aside.open{display:block}header{height:60px}article{margin:auto;padding-top:30px
 .brand{font-size:14px;gap:6px;letter-spacing:0}header button{padding:6px;font-size:14px}h2{font-size:1.4em}section{margin-top:29px;padding-top:26px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 3px}.photo{font-size:13px;padding:4px}
 }
+#intro{position:fixed;inset:0;z-index:10;background:#faf9f5;color:#201e1a;display:grid;place-items:center;text-align:center;touch-action:none}
+#intro[hidden]{display:none}
+#intro div{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;padding:16px;animation:appear .35s ease-out both}
+#intro img{display:block;margin:0 auto 24px}
+#intro b{font-size:clamp(32px,5vw,44px);letter-spacing:.14em;padding-left:.14em}
+#intro b:after{content:"";display:block;height:1px;width:42px;margin:24px auto;background:#a33d29}
+#intro p{font-size:clamp(15px,2vw,18px);line-height:2.1;color:#494742;text-align:center;margin:0}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro div{animation:none}}
+html:has(#intro:not([hidden])){overflow:hidden}
 </style></head>
-<body id="top"><header><div>
+<body id="top">
+<div id="intro" aria-hidden="true" hidden><div>
+<img src="./icon.svg" alt="" width="60" height="60">
+<b>孟子涵文集</b>
+<p>有些故事，值得被读完。<br>愿每一个认真生活的人，都能被听见。</p>
+</div></div>
+<script>
+;(()=>{
+ const intro=document.getElementById('intro')
+ let timer,fade
+ function play(){
+  clearTimeout(timer)
+  if(fade)fade.cancel()
+  intro.hidden=false
+  if(document.hidden)return
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+  timer=setTimeout(()=>{
+   if(still || !intro.animate){intro.hidden=true;return}
+   fade=intro.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'})
+   fade.onfinish=()=>{intro.hidden=true}
+  },still?1200:1550)
+ }
+ play()
+ document.addEventListener('visibilitychange',()=>{
+  if(!intro.hidden)play()
+ })
+ addEventListener('pageshow',e=>{if(e.persisted)play()})
+})()
+</script>
+<header><div>
 <a class="brand" href="#top"><img src="./icon.svg" width="26" height="26" alt="">孟子涵文集</a>
 <button id="menu" aria-expanded="false">大纲</button><button id="less" aria-label="缩小字号">A−</button><button id="more" aria-label="放大字号">A＋</button><button id="theme">夜间</button>
 </div><i id="progress"></i></header>
 <main><aside><b>阅读大纲</b><nav><!--nav--></nav></aside>
 <article><div class="label">孟子涵　／　2026 年 12 月</div><h1>相关材料汇编</h1>
 <!--article--><a class="note" href="#top">↑ 返回页首</a></article></main>
-<dialog><div><button id="prev" aria-label="上一张">←</button><span></span><button id="next" aria-label="下一张">→</button><button id="close">关闭</button></div><img alt=""></dialog>
+<!--viewer-->
 <script>
 const $=s=>document.querySelector(s), root=document.documentElement
 let size=18
@@ -86,27 +121,5 @@ function track(){
  $('#progress').style.width=100*scrollY/Math.max(1,root.scrollHeight-innerHeight)+'%'
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track()
-const dialog=$('dialog'),full=$('dialog img')
-let photos=[],index=0
-function show(n){
- index=(n+photos.length)%photos.length
- const pic=photos[index]
- full.src=pic.src;full.alt=pic.alt;full.className=''
- $('dialog span').textContent=(index+1)+' / '+photos.length+'　'+pic.alt
- if(!dialog.open)dialog.showModal()
- dialog.scrollTo(0,0)
-}
-for(const img of document.querySelectorAll('article img')){
- const el=img.closest('button')||img
- el.onclick=()=>{photos=[...document.querySelectorAll('article img')].filter(p=>p.getClientRects().length);show(photos.indexOf(img))}
- if(el===img){img.tabIndex=0;img.onkeydown=e=>{if(e.key==='Enter')el.click()}}
-}
-full.onclick=()=>full.classList.toggle('zoom')
-$('#close').onclick=()=>dialog.close()
-$('#prev').onclick=()=>show(index-1)
-$('#next').onclick=()=>show(index+1)
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')menu(false)
- if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowLeft'?-1:1))
-})
+/*viewerJS*/
 </script></body></html>

@@ -1,4 +1,4 @@
-import {readFileSync as read,writeFileSync as write,mkdirSync} from 'node:fs'
+import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync} from 'node:fs'
 import {marked} from 'marked'
 const src=read('README.md','utf8').replaceAll('\r','')
 const chapters=src.split(/^## /m).slice(2)
@@ -6,7 +6,13 @@ const names=['letter','report','photos','questions','statement']
 if(chapters.length!==names.length) throw Error('Check chapter titles')
 const num=i=>String(i+1).padStart(2,'0')
 let nav='',article=''
-const picture=file=>'data:image/jpeg;base64,'+read(file).toString('base64')
+mkdirSync('dist/images',{recursive:true})
+function picture(file){
+ if(!/^\.\/图片\/image\d{2}\.jpeg$/.test(file) && file!=='reader/qa.jpg') throw Error('Unexpected asset '+file)
+ const url='images/'+file.split('/').pop()
+ copyFileSync(file,'dist/'+url)
+ return url
+}
 for(const [i,ch] of chapters.entries()){
  const [title,...rest]=ch.trim().split('\n')
  const id=names[i]
@@ -14,8 +20,14 @@ for(const [i,ch] of chapters.entries()){
  article+='<section id="'+id+'"><div class="label">第 '+num(i)+' 章</div><h2>'+title+'</h2>'
  if(id==='photos'){
  const parts=rest.join('\n').split(/^### /m).slice(1)
- article+='<p class="note">保留原附件编号，点击图片可放大查看。</p><div class="grid">'
+ article+='<p class="note">共 74 张编号附件，另有 1 张截图在问答中。点击图片可放大，深色遮挡处为隐私信息。</p><div class="grid">'
+ const groups={1:'信访与寄件',5:'救助与家庭证明',8:'就医与资助',15:'转学申请',27:'简历与获奖证书',54:'论文与研究成果',70:'报道及其他证明'}
  for(const [k,item] of parts.entries()){
+ if(groups[k+1]){
+  const anchor='group-'+num(k)
+  article+='<h3 id="'+anchor+'">'+groups[k+1]+'</h3>'
+  nav+='<a href="#'+anchor+'" class="sub">'+num(k)+'　'+groups[k+1]+'</a>'
+ }
  const [name,caption]=item.trim().split(/\n+/)
  const file=item.match(/\((\.\/图片\/[^)]+)\)/)[1]
  article+='<button class="photo"><img loading="lazy" alt="'+name+'" src="'+picture(file)+'"><span>'+name+'</span><small>'+caption+'</small></button>'
@@ -34,6 +46,6 @@ for(const [i,ch] of chapters.entries()){
  }
  article+='</section>'
 }
-const page=read('reader/page.html','utf8').replace('<!--note-->','公开阅读版 · 以下为作者自述，已隐去部分个人信息及附件。').replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
-mkdirSync('dist',{recursive:true})
+const page=read('reader/page.html','utf8').replace('<!--note-->','公开阅读版 · 以下为作者自述，已遮挡部分个人信息。').replace('<!--nav-->',()=>nav).replace('<!--article-->',()=>article)
+
 write('dist/index.html',page)

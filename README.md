@@ -1,6 +1,6 @@
 # 相关材料汇编
 
-[在线阅读](https://0use-te.github.io/Cyber-Museum-Zihan-Meng/) · 公开阅读版，部分个人信息和附件已隐去。以下为作者自述。
+[在线阅读](https://0use.net/Cyber-Museum-Zihan-Meng/) · 公开阅读版，部分个人信息和附件已隐去。以下为作者自述。
 
 ## 目录
 

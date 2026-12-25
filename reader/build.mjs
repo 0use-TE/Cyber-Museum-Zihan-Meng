@@ -23,7 +23,7 @@ for(const [i,ch] of chapters.entries()){
  article+='<section id="'+id+'"><div class="label">第 '+num(i)+' 章</div><h2>'+title+'</h2>'
  if(id==='photos'){
  const parts=rest.join('\n').split(/^### /m).slice(1)
- article+='<div class="grid">'
+ article+='<div class="editor-note">文中及图片中的部分个人信息由本站整理者打码。</div><div class="grid">'
  const groups={1:'信访与寄件',5:'救助与家庭证明',8:'就医与资助',15:'转学申请',27:'简历与获奖证书',54:'论文与研究成果',70:'报道及其他证明'}
  for(const [k,item] of parts.entries()){
  if(groups[k+1]){
